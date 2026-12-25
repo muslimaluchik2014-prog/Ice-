@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gelato — магазин мороженого</title>
+<style>
+:root{--cream:#fff9f0;--pink:#f7c8cf;--berry:#9d3458;--ink:#382b2b;--mint:#dceee5;--gold:#d6a85e}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#fffaf2ee;backdrop-filter:blur(12px);border-bottom:1px solid #eadfd2}
+.nav{max-width:1160px;margin:auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-family:Georgia,serif;font-size:27px;font-weight:bold;letter-spacing:2px;color:var(--berry)}.logo span{color:var(--gold)}
+nav{display:flex;gap:25px}nav a{color:var(--ink);text-decoration:none;font-size:14px}
+.cartbtn,.primary{border:0;background:var(--berry);color:white;padding:12px 18px;border-radius:30px;cursor:pointer;font-weight:bold}
+.hero{max-width:1160px;margin:35px auto 55px;padding:30px 24px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px}
+.eyebrow{color:var(--berry);text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:bold}
+h1{font:clamp(42px,6vw,70px)/1.02 Georgia,serif;margin:16px 0}h1 em{color:var(--berry);font-weight:normal}
+.hero p{font-size:17px;line-height:1.7;color:#756568;max-width:470px}
+.hero-art{min-height:380px;border-radius:48% 48% 35% 35%;background:linear-gradient(145deg,#f8d7d9,#f5e5c9 60%,#dceee5);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero-art .scoop{font-size:180px;filter:drop-shadow(0 20px 15px #855b5b40);transform:rotate(-12deg)}
+.stamp{position:absolute;right:8%;top:12%;background:#fff8e8;border:1px solid var(--gold);width:92px;height:92px;border-radius:50%;display:grid;place-items:center;text-align:center;font:13px Georgia;color:var(--berry);transform:rotate(12deg)}
+section{max-width:1160px;margin:0 auto;padding:25px 24px 60px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:24px}
+h2{font:38px Georgia;margin:0}.muted{color:#897b7b}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0 25px}.filter{border:1px solid #e5d5cc;background:transparent;padding:9px 16px;border-radius:24px;cursor:pointer;color:var(--ink)}.filter.active{background:var(--ink);color:white;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.product{background:#fff;border:1px solid #f0e7df;border-radius:22px;overflow:hidden;transition:.2s}.product:hover{transform:translateY(-5px);box-shadow:0 14px 35px #5c353510}
+.photo{height:210px;display:grid;place-items:center;font-size:100px;position:relative}.photo small{position:absolute;top:14px;left:14px;background:#fff9ed;padding:7px 10px;border-radius:20px;font-size:11px;color:var(--berry);font-weight:bold}
+.p1{background:#f6e1d6}.p2{background:#e4eee5}.p3{background:#f4dce5}.p4{background:#f3e9cb}.p5{background:#e5e0f1}.p6{background:#f6e2d0}
+.info{padding:18px}.info h3{font:23px Georgia;margin:0 0 8px}.info p{color:#897b7b;font-size:13px;line-height:1.5;min-height:38px}.buyrow{display:flex;justify-content:space-between;align-items:center;margin-top:15px}.price{font-weight:bold;color:var(--berry);font-size:17px}.add{background:var(--mint);border:0;border-radius:50%;width:39px;height:39px;font-size:22px;cursor:pointer;color:#315947}
+.banner{background:var(--mint);border-radius:26px;padding:35px;display:flex;justify-content:space-between;align-items:center;gap:20px}.banner h2{font-size:32px}.banner p{color:#557062}
+footer{background:#352b2d;color:#fff5e9;padding:35px 24px;text-align:center}footer .logo{color:#f4d8d0}footer p{color:#cdbfba;font-size:13px}
+.overlay{display:none;position:fixed;inset:0;background:#21171988;z-index:10;justify-content:flex-end}.overlay.show{display:flex}.drawer{background:var(--cream);width:min(440px,100%);height:100%;padding:25px;overflow:auto}.drawerhead{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:none;font-size:28px;cursor:pointer}.cartline{display:flex;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid #eadfd2}.qty button{border:0;background:#eadfd2;border-radius:50%;width:25px;height:25px;cursor:pointer}.total{font-size:21px;font-weight:bold;margin:22px 0}.checkout{width:100%;padding:15px;border:0;border-radius:30px;background:var(--berry);color:white;font-weight:bold;cursor:pointer}
+@media(max-width:760px){nav{display:none}.hero{grid-template-columns:1fr;margin-top:15px}.hero-art{min-height:280px}.hero-art .scoop{font-size:140px}.grid{grid-template-columns:repeat(2,1fr)}.sectionhead{align-items:start;flex-direction:column}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.photo{height:190px}.banner{align-items:flex-start;flex-direction:column}.nav{padding:15px 18px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="logo">GELATO<span>.</span></div><nav><a href="#catalog">Каталог</a><a href="#about">О нас</a><a href="#contacts">Контакты</a></nav><button class="cartbtn" onclick="openCart()">Корзина · <span id="count">0</span></button></div></header>
+<main>
+<div class="hero"><div><div class="eyebrow">Маленькое счастье каждый день</div><h1>Лето<br>в каждой <em>ложке.</em></h1><p>Нежное мороженое из натуральных ингредиентов. Выбирай любимый вкус — и пусть день станет чуточку слаще.</p><a class="primary" href="#catalog" style="display:inline-block;text-decoration:none;margin-top:10px">Выбрать вкус</a></div><div class="hero-art"><div class="scoop">🍦</div><div class="stamp">Сделано<br>с любовью<br>♥</div></div></div>
+<section id="catalog"><div class="sectionhead"><div><div class="eyebrow">Наше меню</div><h2>Выбери своё настроение</h2></div><div class="muted">Свежие вкусы каждый день</div></div>
+<div class="filters"><button class="filter active" onclick="filterProducts('all',this)">Все вкусы</button><button class="filter" onclick="filterProducts('classic',this)">Классика</button><button class="filter" onclick="filterProducts('fruit',this)">Фруктовые</button><button class="filter" onclick="filterProducts('special',this)">Особенные</button></div>
+<div class="grid" id="products">
+<article class="product" data-cat="classic"><div class="photo p1"><small>ХИТ ПРОДАЖ</small>🍨</div><div class="info"><h3>Ванильное облако</h3><p>Сливочное мороженое с натуральной ванилью.</p><div class="buyrow"><span class="price">25 000 сум</span><button class="add" onclick="addToCart('Ванильное облако',25000)">+</button></div></div></article>
+<article class="product" data-cat="classic"><div class="photo p2">🍵</div><div class="info"><h3>Фисташковый сад</h3><p>Нежный вкус фисташки с кусочками орехов.</p><div class="buyrow"><span class="price">32 000 сум</span><button class="add" onclick="addToCart('Фисташковый сад',32000)">+</button></div></div></article>
+<article class="product" data-cat="fruit"><div class="photo p3"><small>НОВИНКА</small>🍓</div><div class="info"><h3>Клубничный поцелуй</h3><p>Ягодный сорбет из спелой клубники.</p><div class="buyrow"><span class="price">27 000 сум</span><button class="add" onclick="addToCart('Клубничный поцелуй',27000)">+</button></div></div></article>
+<article class="product" data-cat="special"><div class="photo p4">🍫</div><div class="info"><h3>Шоколадный бархат</h3><p>Насыщенный шоколад и хрустящая стружка.</p><div class="buyrow"><span class="price">30 000 сум</span><button class="add" onclick="addToCart('Шоколадный бархат',30000)">+</button></div></div></article>
+<article class="product" data-cat="fruit"><div class="photo p5">🥭</div><div class="info"><h3>Манго на солнце</h3><p>Освежающий тропический сорбет из манго.</p><div class="buyrow"><span class="price">29 000 сум</span><button class="add" onclick="addToCart('Манго на солнце',29000)">+</button></div></div></article>
+<article class="product" data-cat="special"><div class="photo p6">🍪</div><div class="info"><h3>Печенье и крем</h3><p>Сливочная основа с кусочками шоколадного печенья.</p><div class="buyrow"><span class="price">31 000 сум</span><button class="add" onclick="addToCart('Печенье и крем',31000)">+</button></div></div></article>
+</div></section>
+<section id="about"><div class="banner"><div><div class="eyebrow">Сладкая пауза</div><h2>Сделай день вкуснее</h2><p>Готовим небольшими партиями и выбираем качественные ингредиенты.</p></div><div style="font-size:70px">🍧</div></div></section>
+</main>
+<footer id="contacts"><div class="logo">GELATO<span>.</span></div><p>Мороженое, которое делает моменты слаще.</p><p>Ташкент · Ежедневно 10:00–22:00</p><p>© 2026 GELATO. Демонстрационный интернет-магазин.</p></footer>
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()"><div class="drawer"><div class="drawerhead"><h2>Твоя корзина</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartitems"></div><div class="total" id="total">Итого: 0 сум</div><button class="checkout" onclick="checkout()">Оформить заказ</button><p class="muted" style="font-size:12px">Демонстрация: заказ не отправляется в реальную службу доставки.</p></div></div>
+<script>
+let cart=JSON.parse(localStorage.getItem('gelato-cart')||'{}');
+const money=n=>n.toLocaleString('ru-RU')+' сум';
+function save(){localStorage.setItem('gelato-cart',JSON.stringify(cart));renderCart()}
+function addToCart(name,price){if(!cart[name])cart[name]={price,qty:0};cart[name].qty++;save();document.getElementById('count').textContent=Object.values(cart).reduce((a,x)=>a+x.qty,0)}
+function renderCart(){let box=document.getElementById('cartitems');box.innerHTML='';let total=0;Object.entries(cart).forEach(([name,item])=>{total+=item.price*item.qty;let row=document.createElement('div');row.className='cartline';row.innerHTML=`<div><b>${name}</b><br><small>${money(item.price)} × ${item.qty}</small></div><div class="qty"><button onclick="changeQty('${name}',-1)">−</button> ${item.qty} <button onclick="changeQty('${name}',1)">+</button></div>`;box.appendChild(row)});if(!Object.keys(cart).length)box.innerHTML='<p class="muted">Корзина пока пуста. Добавь что-нибудь вкусное!</p>';document.getElementById('total').textContent='Итого: '+money(total);document.getElementById('count').textContent=Object.values(cart).reduce((a,x)=>a+x.qty,0)}
+function changeQty(name,d){cart[name].qty+=d;if(cart[name].qty<=0)delete cart[name];save()}
+function openCart(){document.getElementById('overlay').classList.add('show');renderCart()}function closeCart(){document.getElementById('overlay').classList.remove('show')}
+function filterProducts(cat,btn){document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.product').forEach(p=>p.style.display=cat==='all'||p.dataset.cat===cat?'':'none')}
+function checkout(){if(!Object.keys(cart).length){alert('Сначала добавь мороженое в корзину!');return}alert('Спасибо! Это демонстрационный магазин. Для реальных заказов нужно подключить сервер и систему оформления заказов.');}
+renderCart();
+</script>
+</body></html>
